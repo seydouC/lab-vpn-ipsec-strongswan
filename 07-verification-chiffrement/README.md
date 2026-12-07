@@ -1,5 +1,19 @@
 # Étape 7 : Vérification du tunnel et du chiffrement
 
+## État du tunnel
+
+La commande `sudo ipsec statusall` sur chaque passerelle montre une association IKE `ESTABLISHED` (clé pré-partagée, AES-256, SHA-256, MODP 2048) et un tunnel de données `INSTALLED, TUNNEL` entre `192.168.10.0/24` et `192.168.20.0/24`.
+
+Sur `gw-a` :
+
+![Statut du tunnel sur gw-a](statut-gw-a.png)
+
+Sur `gw-b` :
+
+![Statut du tunnel sur gw-b](statut-gw-b.png)
+
+Les SPI changent à chaque négociation du tunnel : ceux-ci diffèrent de ceux de la capture `tcpdump` plus bas, prise lors d'une session précédente.
+
 ## Test de connectivité entre les deux sites
 
 On teste avec un ping entre les adresses LAN des deux passerelles. L'option `-I` force l'adresse source : la règle du tunnel ne concerne que le trafic entre `192.168.10.0/24` et `192.168.20.0/24`. Sans `-I`, le ping partirait avec l'adresse WAN (`10.0.0.x`) et ne passerait pas dans le tunnel.
