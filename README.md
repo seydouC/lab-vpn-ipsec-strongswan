@@ -34,4 +34,4 @@ VMware Workstation, Ubuntu, strongSwan 6.0.4, NetworkManager, tcpdump (Wireshark
 5. [Passerelle du site B](05-passerelle-site-b/)
 6. [Configuration du tunnel](06-configuration-tunnel/)
 7. [Vérification et chiffrement](07-verification-chiffrement/)
-8. Analyse du trafic avec Wireshark (à venir)
+8. [Analyse du tunnel avec Wireshark](08-analyse-wireshark)
